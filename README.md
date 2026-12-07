@@ -39,11 +39,11 @@ The archive is `out/tinkerglass-mod.zip`. `dev push` installs into RAM; reboot o
 
 ## Install a release
 
-Select the repository or release ZIP in the tinkerglass app, or use `tg mod plan` and `tg mod apply`. See the [marketplace instructions](https://github.com/stv0g/tinkerglass/blob/be4e34f7f84c39b8a19b87cb783d0118987ee0a4/docs/mods.md) for preview and confirmation. Remove the mod through the marketplace; uploaded IWAD data remains.
+Select the repository or release ZIP in the tinkerglass app, or use `tg mod plan` and `tg mod apply`. See the [marketplace instructions](https://github.com/stv0g/tinkerglass/blob/6df51d56263bd050396eed1b04d5a3affe6f17f9/docs/mods.md) for preview and confirmation. Remove the mod through the marketplace; uploaded IWAD data remains.
 
 ## Releases
 
-CI packs the mod on branch pushes and pull requests. A `v` tag matching `mod.json` publishes an attested `tinkerglass-mod.zip`. Both workflows pin the same marketplace platform revision; update both pins together when upgrading the SDK. Add the `tinkerglass-mod` repository topic before announcing a release to a proxy.
+CI packs the mod on branch pushes and pull requests. A `v` tag matching `mod.json` publishes an attested `tinkerglass-mod.zip`. Proxy announcements use the reusable workflow's default configuration. A failed announcement produces a workflow warning; the published release remains available. Both workflows pin the same marketplace platform revision; update both pins together when upgrading the SDK. The repository must have the `tinkerglass-mod` topic for announcements to be accepted.
 
 ## License
 
