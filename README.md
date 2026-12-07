@@ -2,7 +2,7 @@
 
 Doom on the DJI Goggles 3, running on the goggles. [tinkerglass](https://github.com/tinkerglass-org/tinkerglass) starts it from the More menu, hides DJI's own interface, and puts the game on the video plane. You are wearing the machine that is drawing the level.
 
-The engine is [doomgeneric](https://github.com/ozkl/doomgeneric), a Chocolate Doom port. It still draws the original 320×200. Those pixels are scaled five times and centered on the 1920×1080 panel, so the picture stays square and the bars stay black. Version 0.8.0. Played on Goggles 3 with firmware `01.00.1600`.
+The engine is [doomgeneric](https://github.com/ozkl/doomgeneric), a Chocolate Doom port. It still draws the original 320×200. Those pixels are scaled five times and centered on the 1920×1080 panel, so the picture stays square and the bars stay black. Version 0.8.0. The original mod was played on Goggles 3 with firmware `01.00.1600`; the standalone release has not yet been validated on hardware.
 
 You aim with your head. The goggles' IMU supplies yaw and pitch: turn to look sideways, tilt to look up and down. The stick walks and strafes, and pressing it is the use key. A short click opens a door or throws a switch. Hold it and the pause menu comes up, on the goggles, without taking them off. Back fires for as long as you hold it. The title screen can switch to stick controls: left and right turn, up and down walk. Strafe stays on the head scheme.
 
@@ -25,43 +25,28 @@ Stick mode turns with the stick instead, and does not strafe. Back still fires. 
 
 The title screen sets episode, skill, head or stick, and sensitivity (1–10). Pause is continue, recenter, controls, sensitivity, and quit. In either menu, OK confirms and Back steps up. Episode 1 is the one the shareware contains.
 
-## Try it
+## Build and try
 
-tinkerglass is already on the goggles. Run this from a tinkerglass checkout, with the goggles on USB and the tinkerglass browser tab closed, so nothing else is holding the connection.
+From a tinkerglass checkout, clone this repository into `mods-external` and build its standalone release:
 
-```powershell
-git clone https://github.com/MaxDeavy/tinkerglass-doom.git mods/maxde_doom
-.\tg dev push maxde_doom
+```sh
+git clone https://github.com/stv0g/tinkerglass-mod-doom.git mods-external/doom
+./tg dev pack --dir=mods-external/doom
+./tg dev push maxde_doom
 ```
 
-On Linux and macOS the second command is `./tg dev push maxde_doom`.
+The archive is `out/tinkerglass-mod.zip`. `dev push` installs into RAM; reboot or run `./tg dev push --undo` to restore the previous install. The build needs Node 24, pnpm and the Android NDK. It may warn about the size budget because the WAD is included.
 
-`dev push` installs into RAM. Open **Doom** and play. Rebooting the goggles brings back the previous install and this try is gone. `.\tg dev push --undo` ends it immediately.
+## Install a release
 
-The same tools as any tinkerglass build: Node 24, pnpm, the Android NDK and adb. On Windows the BULK interface 4 usually has no driver until Zadig assigns WinUSB to it (Options, List All Devices, USB ID `2CA3 0020 04`, that interface only). The build warns that the package is larger than tinkerglass's code budget, because the WAD is in it. The install still finishes.
+Select the repository or release ZIP in the tinkerglass app, or use `tg mod plan` and `tg mod apply`. See the [marketplace instructions](https://github.com/stv0g/tinkerglass/blob/be4e34f7f84c39b8a19b87cb783d0118987ee0a4/docs/mods.md) for preview and confirmation. Remove the mod through the marketplace; uploaded IWAD data remains.
 
-## Persistent install
+## Releases
 
-When the try is the one you want to keep, the same checkout writes it to `/vendor`. A reboot leaves it in place.
-
-```powershell
-.\tg install maxde_doom
-```
-
-On Linux and macOS, `./tg install maxde_doom`.
-
-## Uninstall
-
-Uninstall tinkerglass and this mod is removed with it: the menu entry, the program and the bundled shareware.
-
-```powershell
-.\tg uninstall
-```
-
-On Linux and macOS, `./tg uninstall`. Settings and an IWAD you uploaded yourself stay. `.\tg uninstall --purge` removes those as well.
+CI packs the mod on branch pushes and pull requests. A `v` tag matching `mod.json` publishes an attested `tinkerglass-mod.zip`. Both workflows pin the same marketplace platform revision; update both pins together when upgrading the SDK. Add the `tinkerglass-mod` repository topic before announcing a release to a proxy.
 
 ## License
 
-The engine under `engine/` is doomgeneric. Its file headers are GPL-2.0-or-later, and the license text is `LICENSE.doomgeneric`. The goggles UI it is linked with (`tg_ui`) is AGPL-3.0-or-later, so the combined program follows AGPL-3.0 section 13. The engine itself stays GPL-2.0-or-later. `doom1.wad` is id Software's shareware and is not under either license.
+The [original mod](https://github.com/MaxDeavy/tinkerglass-doom) is by MaxDeavy. The engine under `engine/` is doomgeneric. Its file headers are GPL-2.0-or-later, and the license text is `LICENSE.doomgeneric`. The goggles UI it is linked with (`tg_ui`) is AGPL-3.0-or-later, so the combined program follows AGPL-3.0 section 13. The engine itself stays GPL-2.0-or-later. `doom1.wad` is id Software's shareware and is not under either license.
 
 Two engine files are patched for the goggles. `g_game.c` adds the head's yaw to the player's facing angle. `r_main.c` shifts the horizon with pitch.
